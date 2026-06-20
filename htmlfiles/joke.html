@@ -1,0 +1,106 @@
+<style>
+/* =========================
+   JOKE GENERATOR
+========================= */
+
+.joke-container{
+    width: 80%;
+    max-width: 800px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.joke-card{
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,119,182,0.15);
+    border-top: 6px solid #00b4d8;
+    transition: 0.3s;
+}
+
+.joke-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,119,182,0.2);
+}
+
+.joke-card h1{
+    color: #0077b6;
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.joke-card h1::after{
+    content: "";
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: #00b4d8;
+    margin: 12px auto;
+    border-radius: 10px;
+}
+
+.joke-card h3{
+    font-size: 24px;
+    color: #444;
+    line-height: 1.8;
+    min-height: 120px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f5fcff;
+    border-radius: 12px;
+}
+
+.joke-card button{
+    background: linear-gradient(90deg, #0077b6, #00b4d8);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.joke-card button:hover{
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,180,216,0.35);
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .joke-container{
+        width: 95%;
+    }
+
+    .joke-card{
+        padding: 25px;
+    }
+
+    .joke-card h1{
+        font-size: 28px;
+    }
+
+    .joke-card h3{
+        font-size: 18px;
+    }
+}
+</style>
+
+<div ng-controller="cont" class="joke-container">
+
+    <div class="joke-card">
+
+        <h1>😂 JOKE GENERATOR</h1>
+
+        <h3>{{newjoke}}</h3>
+
+        <button ng-click="generate()">
+            Generate Joke
+        </button>
+
+    </div>
+
+</div>

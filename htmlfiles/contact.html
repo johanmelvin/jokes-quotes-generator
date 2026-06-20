@@ -1,0 +1,99 @@
+<style>
+    /* =========================
+   CREATOR SECTION
+========================= */
+
+.creator-container{
+    width: 90%;
+    max-width: 700px;
+    margin: 60px auto;
+}
+
+.creator-card{
+    background: rgba(255,255,255,0.95);
+    padding: 50px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,119,182,0.15);
+    transition: 0.4s;
+}
+
+.creator-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 25px 45px rgba(0,119,182,0.2);
+}
+
+/* Heading */
+
+.creator-card h1{
+    color: #0077b6;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.creator-card h1::after{
+    content: "";
+    display: block;
+    width: 120px;
+    height: 5px;
+    margin: 12px auto;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #0077b6,
+        #00b4d8
+    );
+}
+
+/* Names */
+
+.creator-card h2{
+    color: #023e8a;
+    font-size: 32px;
+    margin: 25px 0;
+}
+
+/* Description */
+
+.creator-card p{
+    color: #555;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .creator-card{
+        padding: 30px 20px;
+    }
+
+    .creator-card h1{
+        font-size: 30px;
+    }
+
+    .creator-card h2{
+        font-size: 24px;
+    }
+
+    .creator-card p{
+        font-size: 16px;
+    }
+}
+</style>
+<div class="creator-container">
+
+    <div class="creator-card">
+
+        <h1>Created By</h1>
+
+        <h2>Johan & Jowin</h2>
+
+        <p>
+            Thank you for using our Jokes & Quotes Generator.
+        </p>
+
+    </div>
+
+</div>

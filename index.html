@@ -1,0 +1,298 @@
+<!DOCTYPE html >
+<html lang="en" ng-app="myapp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        /* =========================
+   GLOBAL STYLES
+========================= */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #eaf8ff, #ffffff);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    background: linear-gradient(90deg, #0077b6, #00b4d8);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,119,182,0.25);
+}
+
+.navbar h1{
+    color: white;
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+.nav-links{
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover{
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content{
+    width: 85%;
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.card{
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,119,182,0.12);
+    border-top: 6px solid #00b4d8;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,119,182,0.18);
+}
+
+.card h2{
+    color: #0077b6;
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+.card p{
+    font-size: 22px;
+    line-height: 1.8;
+    color: #444;
+    min-height: 120px;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button{
+    background: linear-gradient(90deg, #0077b6, #00b4d8);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,180,216,0.35);
+}
+
+/* =========================
+   CONTACT CARD
+========================= */
+
+.contact-card{
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,119,182,0.12);
+    border-top: 6px solid #00b4d8;
+}
+
+.contact-card h2{
+    color: #0077b6;
+    margin-bottom: 20px;
+}
+
+.contact-card p{
+    line-height: 2;
+    font-size: 17px;
+}
+
+.contact-card a{
+    color: #0077b6;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-card a:hover{
+    color: #00b4d8;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .content{
+        width: 95%;
+    }
+
+    .card{
+        padding: 25px;
+    }
+
+    .card h2{
+        font-size: 28px;
+    }
+
+    .card p{
+        font-size: 18px;
+    }
+}
+    </style>
+    <div class="navbar">
+    <h1> Jokes & Quotes</h1>
+
+    <div class="nav-links">
+        <a href="#!/quote">Quotes</a>
+        <a href="#!/joke">Jokes</a>
+        <a href="#!/contact">Contact</a>
+    </div>
+</div>
+    <div ng-view>
+    </div>
+    <script>
+        var app=angular.module("myapp",["ngRoute"])
+        app.config(function($routeProvider){
+            $routeProvider
+            .when("/quote",{templateUrl:"htmlfiles/quote.html"})
+            .when("/joke",{templateUrl:"htmlfiles/joke.html"})
+            .when("/contact",{templateUrl:"htmlfiles/contact.html"})
+            .otherwise({redirectTo:"/quote"})
+            
+        })
+        /*joke*/app.controller("cont", function($scope) {
+
+            $scope.jokes = [
+                "Why don't scientists trust atoms? Because they make up everything.","Why did the scarecrow win an award? Because he was outstanding in his field.","Why don't skeletons fight each other? They don't have the guts.","What do you call fake spaghetti? An impasta.","Why couldn't the bicycle stand up by itself? It was two-tired.","What do you call cheese that isn't yours? Nacho cheese.","Why did the math book look sad? It had too many problems.","What do you call a bear with no teeth? A gummy bear.","Why did the golfer bring two pairs of pants? In case he got a hole in one.","What do you call a fish wearing a bowtie? Sofishticated.","Why can't your nose be 12 inches long? Because then it would be a foot.","What did one wall say to the other wall? I'll meet you at the corner.","Why did the computer go to the doctor? It caught a virus.","What do you call a sleeping bull? A bulldozer.","Why did the cookie go to the hospital? Because it felt crummy.","What kind of tree fits in your hand? A palm tree.","Why was the broom late? It swept in.","What do you call a dinosaur that crashes his car? Tyrannosaurus Wrecks.","Why did the tomato turn red? Because it saw the salad dressing.","What did the ocean say to the beach? Nothing, it just waved.","Why are frogs so happy? They eat whatever bugs them.","What do you call an alligator in a vest? An investigator.","Why did the banana go to the doctor? It wasn't peeling well.","What do you call a cow with no legs? Ground beef.","Why did the coffee file a police report? It got mugged.","What do you call a pig that does karate? A pork chop.","Why did the student eat his homework? Because the teacher said it was a piece of cake.","What do you call a snowman in summer? A puddle.","Why was the belt arrested? For holding up a pair of pants.","What do you call a boomerang that won't come back? A stick.","Why don't eggs tell jokes? They'd crack each other up.","What do you call a can opener that doesn't work? A can't opener.","Why did the chicken join a band? Because it had the drumsticks.","What do you call a lazy kangaroo? A pouch potato.","Why did the orange stop rolling? It ran out of juice.","What did the grape do when it got stepped on? Nothing, it just let out a little wine.","Why did the duck get a time-out? Because it was being a wise quacker.","What kind of shoes do ninjas wear? Sneakers.","Why did the stadium get hot after the game? All the fans left.","What do you call a factory that makes okay products? A satisfactory.","Why did the music teacher need a ladder? To reach the high notes.","What do you call a dog magician? A labracadabrador.","Why did the pencil get promoted? Because it had a good point.","What do you call a cow that plays an instrument? A moo-sician.","Why was the calendar afraid? Its days were numbered.","What do you call a duck that steals? A robber ducky.","Why did the barber win the race? He knew a shortcut.","What do you call a rabbit with fleas? Bugs Bunny.","Why did the shoe go to school? To become smarter.","What did the zero say to the eight? Nice belt!"
+            ];
+
+            $scope.newjoke = "Click the button";
+
+            $scope.generate = function() {
+                var randomNumber = Math.floor(
+                    Math.random() * $scope.jokes.length
+                );
+
+                $scope.newjoke =
+                    $scope.jokes[randomNumber];
+            };
+        });
+        /*quote*/app.controller("quote", function($scope) {
+
+            $scope.quotes = [
+                "Believe you can and you're halfway there.",
+"Success is not final, failure is not fatal: it is the courage to continue that counts.",
+"Dream big and dare to fail.",
+"The best way to predict the future is to create it.",
+"Don't watch the clock; do what it does. Keep going.",
+"Your only limit is your mind.",
+"Work hard in silence, let success make the noise.",
+"The secret of getting ahead is getting started.",
+"Great things never come from comfort zones.",
+"Stay positive, work hard, make it happen.",
+"Difficult roads often lead to beautiful destinations.",
+"Success is the sum of small efforts repeated day after day.",
+"Believe in yourself and all that you are.",
+"Every accomplishment starts with the decision to try.",
+"Push yourself because no one else is going to do it for you.",
+"The harder you work for something, the greater you'll feel when you achieve it.",
+"Do something today that your future self will thank you for.",
+"Little things make big days.",
+"Don't stop until you're proud.",
+"Wake up with determination, go to bed with satisfaction.",
+"The key to success is to focus on goals, not obstacles.",
+"Opportunities don't happen, you create them.",
+"It always seems impossible until it's done.",
+"Start where you are. Use what you have. Do what you can.",
+"Never give up on a dream just because of the time it will take to accomplish it.",
+"Be stronger than your excuses.",
+"Small progress is still progress.",
+"Success doesn't come to you, you go to it.",
+"Be fearless in the pursuit of what sets your soul on fire.",
+"Your future is created by what you do today.",
+"Don't be afraid to give up the good to go for the great.",
+"Hard work beats talent when talent doesn't work hard.",
+"The only way to do great work is to love what you do.",
+"Failure is not the opposite of success; it's part of success.",
+"Believe in the power of yet.",
+"Every day is a second chance.",
+"You are capable of amazing things.",
+"Stay hungry. Stay foolish.",
+"Action is the foundational key to all success.",
+"Make each day your masterpiece.",
+"The journey of a thousand miles begins with one step.",
+"Learn as if you will live forever, live like you will die tomorrow.",
+"Success is getting what you want; happiness is wanting what you get.",
+"Don't count the days, make the days count.",
+"If opportunity doesn't knock, build a door.",
+"The best view comes after the hardest climb.",
+"Turn your wounds into wisdom.",
+"Focus on the step in front of you, not the whole staircase.",
+"Everything you can imagine is real.",
+"Keep your face always toward the sunshine—and shadows will fall behind you."
+            ];
+
+            $scope.newquote = "Click the button";
+
+            $scope.generate = function() {
+                var randomNumber = Math.floor(
+                    Math.random() * $scope.quotes.length
+                );
+
+                $scope.newquote =
+                    $scope.quotes[randomNumber];
+            };
+        });
+    </script>
+
+</body>
+</html>
